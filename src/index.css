@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* OKComputer 2.0 — 高对比现代极简：荧光黄绿 / 墨黑 / 纯白 */
+    --nav-active: 0 0% 7%;
+    --bg: 0 0% 100%;
+    --ink: 220 10% 7%;
+    --ink-soft: 220 5% 39%;
+    --ink-faint: 220 4% 58%;
+    --blue: 216 100% 50%;
+    --green: 145 55% 32%;
+    --green-bright: 70 100% 50%;
+    --red: 4 78% 54%;
+    --orange: 28 90% 46%;
+    --fill: 220 12% 96%;
+    --stepper: 220 9% 92%;
+    --hairline: 220 8% 88%;
+    --card: 0 0% 100%;
+    --seg-pill: 220 10% 7%;
+    --seg-on-pill: 0 0% 100%;
+    --on-blue: 0 0% 100%;
+    --btn: 220 10% 7%;
+    --on-btn: 0 0% 100%;
+    --lime: 70 100% 50%;
+    --lime-ink: 220 12% 7%;
+    --hero: 220 12% 7%;
+    --hero-ink: 0 0% 100%;
+    --bar: 220 12% 7%;
+    --bar-ink: 0 0% 100%;
+    --bar-pill: 70 100% 55%;
+    --bar-pill-ink: 220 10% 7%;
+    --p-ink: 220 10% 7%;
+    --p-mint: 70 100% 91%;
+    --p-peach: 220 10% 96%;
+    --p-sky: 220 10% 96%;
+    --p-pink: 220 8% 96%;
+    --p-lav: 225 10% 96%;
+    --p-lemon: 70 100% 91%;
+
+    --background: var(--bg);
+    --foreground: var(--ink);
+    --card-foreground: var(--ink);
+    --popover: var(--card);
+    --popover-foreground: var(--ink);
+    --primary: var(--btn);
+    --primary-foreground: var(--on-btn);
+    --secondary: var(--fill);
+    --secondary-foreground: var(--ink);
+    --muted: var(--fill);
+    --muted-foreground: var(--ink-soft);
+    --accent: var(--lime);
+    --accent-foreground: var(--lime-ink);
+    --destructive: var(--red);
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--hairline);
+    --input: var(--hairline);
+    --ring: var(--ink);
+    --radius: 1rem;
+  }
+
+  /* 粉彩大卡：保持粉彩，文字恒为深色 */
+  [data-pastel] {
+    color: hsl(var(--p-ink));
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 全局去掉浏览器默认聚焦粗框（输入框 / 按钮 / 滑杆等），应用内用自有视觉反馈 */
+  input,
+  textarea,
+  select,
+  button,
+  [role='button'] {
+    outline: none;
+  }
+
+  /* 隐藏所有滚动条（窗口与内部滚动区），保留滚动功能，贴近原生 App 观感 */
+  *,
+  *::before,
+  *::after {
+    scrollbar-width: none;        /* Firefox */
+    -ms-overflow-style: none;     /* IE / 旧 Edge */
+  }
+  *::-webkit-scrollbar {
+    display: none;                /* Chrome / Safari */
+  }
+
+  body {
+    @apply text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC',
+      'Hiragino Sans GB', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+    background-color: #ffffff;
+    min-height: 100lvh;
+    color: #111318;
+    -webkit-font-smoothing: antialiased;
+    /* 排版舒适度：微字距（不开 optimizeLegibility——它会强制全局精细化字形整形，
+       iOS 上每帧滚动都额外耗时，是文字型长列表的隐形卡顿源） */
+    letter-spacing: -0.005em;
+    /* 禁止双击缩放与双指缩放，页面尺寸固定 */
+    touch-action: manipulation;
+  }
+
+  .font-num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .ease-motion {
+    transition-timing-function: cubic-bezier(0.2, 1, 0.2, 1);
+  }
+
+  /* crisp 1px hairline that works across DPIs */
+  .hairline-b {
+    background-image: linear-gradient(
+      to bottom,
+      hsl(var(--hairline)) 0%,
+      hsl(var(--hairline)) 51%,
+      transparent 51%
+    );
+    background-size: 100% 1px;
+    background-position: bottom;
+    background-repeat: no-repeat;
+  }
+
+  /* iOS 原生日期/月份控件有写死的最小内容宽度，面板较窄时会连输入框一起顶出屏幕；
+     仅在 WebKit/Safari 下去掉原生外观，使其按普通输入框遵守容器宽度，点按仍弹系统日期选择器 */
+  @supports (-webkit-touch-callout: none) {
+    input[type='date'],
+    input[type='month'] {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+}
+
+@layer utilities {
+  /* 卡片色跟随主题：亮色纯白，暗色 #1C1C1E */
+  .bg-white {
+    background-color: hsl(var(--card));
+  }
+  .bg-white\/80 {
+    background-color: hsl(var(--card) / 0.8);
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .perspective-800 {
+    perspective: 800px;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  /* 统一 iOS 按压反馈：轻缩放 + 微透明，弹性回位 */
+  .ios-press {
+    transition:
+      transform 0.22s cubic-bezier(0.2, 1, 0.2, 1),
+      opacity 0.18s ease;
+  }
+  .ios-press:active {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+  .ios-press-sm {
+    transition:
+      transform 0.22s cubic-bezier(0.2, 1, 0.2, 1),
+      opacity 0.18s ease;
+  }
+  .ios-press-sm:active {
+    transform: scale(0.88);
+  }
+  /* iOS 导航文字按钮：只降透明度 */
+  .ios-press-text {
+    transition: opacity 0.15s ease;
+  }
+  .ios-press-text:active {
+    opacity: 0.4;
+  }
+
+  /* 财产 FAB 展开项与 +/× 旋转：纯 CSS 过渡（交给合成器），选项常驻 DOM、
+     data-open 切换显隐——不用 JS 弹簧/WAAPI，避免 iOS 上动画提交帧闪一下 */
+  .fab-pill {
+    transition:
+      transform 0.34s cubic-bezier(0.2, 1.15, 0.3, 1),
+      opacity 0.2s ease;
+  }
+  .fab-pill[data-open='false'] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.88);
+    pointer-events: none;
+  }
+  .fab-pill[data-open='true']:active {
+    transform: scale(0.9);
+    transition-duration: 0.18s;
+  }
+  .fab-icon {
+    transition: transform 0.34s cubic-bezier(0.2, 1.15, 0.3, 1);
+  }
+  .fab-icon[data-open='true'] {
+    transform: rotate(45deg);
+  }
+
+  /* iOS UISlider 风格滑杆：细轨道 + 白色圆钮带投影 */
+  .ios-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 28px;
+    background: transparent;
+    --p: 50%;
+  }
+  .ios-slider::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      hsl(var(--btn)) 0%,
+      hsl(var(--btn)) var(--p),
+      hsl(var(--ink-faint) / 0.35) var(--p),
+      hsl(var(--ink-faint) / 0.35) 100%
+    );
+  }
+  .ios-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    margin-top: -10px;
+    border: none;
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow:
+      0 0.5px 2px hsl(var(--ink) / 0.2),
+      0 3px 8px hsl(var(--ink) / 0.12);
+    transition: transform 0.15s ease;
+  }
+  .ios-slider:active::-webkit-slider-thumb {
+    transform: scale(1.08);
+  }
+  .ios-slider::-moz-range-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: hsl(var(--ink-faint) / 0.35);
+  }
+  .ios-slider::-moz-range-progress {
+    height: 4px;
+    border-radius: 9999px;
+    background: hsl(var(--btn));
+  }
+  .ios-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow:
+      0 0.5px 2px hsl(var(--ink) / 0.2),
+      0 3px 8px hsl(var(--ink) / 0.12);
+  }
+}
+
+
+/* OKComputer 2.0 brand finish */
+@layer base {
+  body { background: #fff; }
+  ::selection { background: #d7ff35; color: #111; }
+  :focus-visible { outline: 2px solid #111 !important; outline-offset: 3px; }
+}
+@layer components {
+  .brand-lime { background: #d7ff35; color: #111; }
+  .brand-hero { background: #111318; color: #fff; }
+  .brand-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+}
